@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+venv/
+static/uploads/proofs/*
+static/uploads/deposits/*
+static/uploads/avatars/*
+static/uploads/examples/*
+!static/uploads/*/.gitkeep

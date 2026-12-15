@@ -17,6 +17,9 @@ from decimal import Decimal, ROUND_HALF_UP
 from functools import wraps
 from urllib.parse import urlparse, quote
 
+from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
+
 import requests
 from flask import (Flask, render_template, request, redirect, url_for, flash, jsonify,
                    abort, session, g, Response)
@@ -49,6 +52,7 @@ for _d in ('proofs', 'deposits', 'avatars', 'examples'):
     os.makedirs(os.path.join(app.config['UPLOAD_ROOT'], _d), exist_ok=True)
 
 db = SQLAlchemy(app)
+migrate = Migrate(app, db)
 csrf = CSRFProtect(app)
 login_manager = LoginManager(app)
 login_manager.login_view = 'login'
